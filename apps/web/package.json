@@ -1,0 +1,47 @@
+{
+  "name": "@starter/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.5",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "dev": "sh -c 'trap \"kill 0\" EXIT INT TERM; bun run dev:client & bun run dev:server'",
+    "dev:client": "bunx vite build --watch --mode development",
+    "dev:server": "bun --watch src/server/index.tsx",
+    "build": "bun run clean && bun run typecheck && bun run build:assets && bun run build:server",
+    "build:assets": "bunx vite build",
+    "build:server": "bun build src/server/index.tsx --outdir dist/server --target bun --define process.env.NODE_ENV=\"\\\"production\\\"\"",
+    "start": "NODE_ENV=production bun dist/server/index.js",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@auth/core": "^0.35.3",
+    "@hono/auth-js": "^1.1.1",
+    "@hono/node-server": "^1.19.6",
+    "@starter/workspace-slugs": "workspace:*",
+    "@tanstack/react-router": "^1.168.23",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "hono": "^4.10.5",
+    "lucide-react": "^1.11.0",
+    "posthog-js": "^1.202.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/bun": "^1.3.13",
+    "@types/node": "^24.9.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7"
+  }
+}
